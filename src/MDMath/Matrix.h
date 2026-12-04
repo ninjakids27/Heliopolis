@@ -17,12 +17,8 @@ concept Numeric = requires(T a, T b) {
 
 template <Numeric T>
 class Matrix{
-private:
-    std::vector<T> data;
-
     public:
-    const int rows;
-    const int cols;
+
 
     ~Matrix();
 
@@ -34,6 +30,10 @@ private:
 
     T& getRef(int row, int col);
 
+    const int getRows();
+
+    const int getCols();
+
     void set(T element, int row, int col);
 
     void set(const std::vector<T>& data);
@@ -44,12 +44,25 @@ private:
 
     void scalingRow(int const row, int const factor);
 
+    void scalingRow(int const row, T const factor);
+
     void addRow(int const row1, int const row2);
 
     void gaussianElimination(int const row1, int const row2, T scale);
 
+    void clear();
+
+    void transpose();
+
     template <Numeric U>
     friend std::ostream& operator<<(std::ostream& os, const Matrix<U>& matrix);
+    template <Numeric U>
+    friend bool operator==(Matrix<U> const& matrix, Matrix<U> const& matrix2);
+
+private:
+    int rows;
+    int cols;
+    std::vector<T> data;
 };
 
 #include "Matrix.cpp"
